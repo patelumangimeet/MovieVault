@@ -63,15 +63,25 @@ export default function Movies() {
       setError("Rating must be between 1 and 5");
       return;
     }
-    await api.post("/movies", payload);
-    await fetchMovies();
+    try {
+      await api.post("/movies", payload);
+      setError("");
+      await fetchMovies();
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to create movie");
+    }
   };
 
   const updateMovie = async (payload) => {
     if (!editing) return;
-    await api.put(`/movies/${editing._id}`, payload);
-    setEditing(null);
-    await fetchMovies();
+    try {
+      await api.put(`/movies/${editing._id}`, payload);
+      setEditing(null);
+      setError("");
+      await fetchMovies();
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to update movie");
+    }
   };
 
   const deleteMovie = async (id) => {

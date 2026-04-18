@@ -23,15 +23,13 @@ export default function MovieForm({ genres, onSubmit, initialValue, submitLabel 
     [genres]
   );
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     await onSubmit({ title, description, releaseYear, status, rating, genre });
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <Stack>
-        <TextInput label="Title" value={title} onChange={(e) => setTitle(e.currentTarget.value)} required />
+    <Stack>
+      <TextInput label="Title" value={title} onChange={(e) => setTitle(e.currentTarget.value)} required />
         <Textarea
           label="Description"
           value={description}
@@ -71,9 +69,8 @@ export default function MovieForm({ genres, onSubmit, initialValue, submitLabel 
           required
         />
         <Group justify="flex-end">
-          <Button type="submit" color="teal">{submitLabel}</Button>
+          <Button onClick={handleSubmit} color="teal">{submitLabel}</Button>
         </Group>
       </Stack>
-    </form>
   );
 }
