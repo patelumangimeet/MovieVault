@@ -1,0 +1,8 @@
+melaleuca03.ifn666.com 
+    handle_path /assessment02/* {
+        reverse_proxy localhost:5000
+    }
+
+    handle {
+        reverse_proxy localhost:3000
+    }
